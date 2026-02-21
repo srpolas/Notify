@@ -1,0 +1,80 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* Sidebar Collapsible Logic */
+.navbar-vertical {
+  transition: width 0.3s ease;
+}
+
+.navbar-collapsed .navbar-vertical {
+  width: 80px !important;
+}
+
+.navbar-collapsed .navbar-vertical .nav-link-title,
+.navbar-collapsed .navbar-vertical .navbar-brand span,
+.navbar-collapsed .navbar-vertical .dropdown-toggle:after {
+  display: none !important;
+}
+
+.navbar-collapsed .navbar-vertical .navbar-brand {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.navbar-collapsed .navbar-vertical .navbar-brand-image {
+  margin-right: 0 !important;
+}
+
+.navbar-collapsed .navbar-vertical .nav-item {
+  text-align: center;
+}
+
+.navbar-collapsed .navbar-vertical .nav-link {
+  justify-content: center;
+  padding: 0.75rem 0;
+}
+
+.navbar-collapsed .navbar-vertical .nav-link-icon {
+  margin-right: 0 !important;
+}
+
+.navbar-collapsed .page-wrapper,
+.navbar-collapsed header.navbar {
+  margin-left: 80px !important;
+  transition: margin-left 0.3s ease;
+}
+
+.page-wrapper,
+header.navbar {
+  transition: margin-left 0.3s ease;
+}
+
+/* Adjust header button position */
+#sidebar-toggle-btn {
+  padding-left: 0.5rem;
+}

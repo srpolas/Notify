@@ -1,0 +1,160 @@
+@using Microsoft.AspNetCore.Identity
+@using Notify.Domain.Entities
+@inject SignInManager<User> SignInManager
+@inject UserManager<User> UserManager
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <title>@ViewData["Title"] - Notify</title>
+    <!-- CSS files -->
+    <link href="~/dist/css/tabler.min.css" rel="stylesheet"/>
+    <link href="~/dist/css/demo.min.css" rel="stylesheet"/>
+    <link href="~/css/site.css" rel="stylesheet"/>
+    <style>
+      @@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+      
+      :root {
+      	--tblr-font-sans-serif: 'Outfit', sans-serif;
+        --primary-gradient: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+      }
+      
+      body {
+        background-color: #ffffff;
+      	font-feature-settings: "cv03", "cv04", "cv11";
+      }
+
+      .landing-hero {
+          background: var(--primary-gradient);
+          color: white;
+          padding: 80px 0;
+          position: relative;
+          overflow: hidden;
+      }
+
+      .navbar-transparent {
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(10px);
+          transition: all 0.3s ease;
+      }
+
+      .sticky-nav {
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+          border-bottom: 1px solid rgba(0,0,0,0.05);
+      }
+
+      .section-py {
+          padding: 100px 0;
+      }
+
+      @@media (max-width: 768px) {
+          .section-py {
+              padding: 60px 0;
+          }
+          .landing-hero {
+              padding: 60px 0;
+              text-align: center;
+          }
+      }
+
+      .btn-pill {
+          border-radius: 50px;
+      }
+
+      .card-premium {
+          border: none;
+          border-radius: 12px;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          background: #f8fafc;
+      }
+
+      .card-premium:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column">
+    <div class="page">
+        <header class="navbar navbar-expand-md navbar-light sticky-nav navbar-transparent">
+            <div class="container-xl">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <h1 class="navbar-brand navbar-brand-autodark">
+                    <a asp-page="/Landing" class="d-flex align-items-center text-decoration-none">
+                        <img src="~/static/logo.svg" width="32" height="32" alt="Notify" class="me-2">
+                        <span class="h1 mb-0 fw-bold text-primary">Notify</span>
+                    </a>
+                </h1>
+                <div class="collapse navbar-collapse" id="navbar-menu">
+                    <div class="d-flex flex-column flex-md-row flex-fill align-items-stretch align-items-md-center">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link fw-medium" href="#features">Features</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link fw-medium" href="#how-it-works">How it Works</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link fw-medium" href="#pricing">Pricing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link fw-medium" href="#faq">FAQ</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="navbar-nav flex-row order-md-last">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <div class="nav-item">
+                            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-pill px-4">Dashboard</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="nav-item d-none d-sm-inline-block me-2">
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-ghost-primary btn-pill px-4">Login</a>
+                        </div>
+                        <div class="nav-item">
+                            <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-pill px-4">Join Free</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </header>
+        <div class="page-wrapper">
+            @RenderBody()
+        </div>
+        <footer class="footer footer-transparent d-print-none mt-auto">
+            <div class="container-xl">
+                <div class="row text-center align-items-center flex-row-reverse">
+                    <div class="col-lg-auto ms-lg-auto">
+                        <ul class="list-inline list-inline-dots mb-0">
+                            <li class="list-inline-item"><a href="#" class="link-secondary">Documentation</a></li>
+                            <li class="list-inline-item"><a href="#" class="link-secondary">Support</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                        <ul class="list-inline list-inline-dots mb-0">
+                            <li class="list-inline-item">
+                                Copyright &copy; @DateTime.Now.Year
+                                <a href="." class="link-secondary">Notify</a>.
+                                All rights reserved.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- Libs JS -->
+    <script src="~/dist/js/tabler.min.js" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+  </body>
+</html>

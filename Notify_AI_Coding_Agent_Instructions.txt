@@ -1,0 +1,230 @@
+
+PROJECT NAME: Notify
+Multi-Channel Reminder & Notification Web Application
+
+==================================================
+1. PROJECT OVERVIEW
+==================================================
+Notify is a web-based reminder and notification system.
+The system notifies users using:
+- SMS
+- Email
+- WhatsApp
+- Telegram
+- Slack
+- Mobile Push Notification
+
+Users create reminders with a reason and time.
+Notifications repeat across multiple channels until the user confirms the reminder in the app.
+
+==================================================
+2. TECHNOLOGY STACK
+==================================================
+Backend Framework: .NET 8 Core MVC
+Database: SQL Server
+ORM: Entity Framework Core
+Authentication: ASP.NET Identity
+Authorization: Role-Based Access Control (User, Admin, SuperAdmin)
+Background Jobs: Hangfire or Quartz.NET
+UI: Razor Views (HTML Dashboard)
+
+==================================================
+3. USER ROLES & PERMISSIONS
+==================================================
+User:
+- Create reminders
+- Select notification channels
+- Confirm reminders
+
+Admin:
+- Manage users
+- Monitor reminders & notifications
+
+SuperAdmin:
+- System configuration
+- Manage notification providers
+- View logs & audits
+
+==================================================
+4. SOLUTION ARCHITECTURE
+==================================================
+Clean Architecture + MVC Pattern
+
+Notify.sln
+|
+|-- Notify.Web            (MVC UI)
+|-- Notify.Application    (Business Logic)
+|-- Notify.Domain         (Core Entities)
+|-- Notify.Infrastructure (Database & External Services)
+|-- Notify.Worker         (Background Notification Jobs)
+
+==================================================
+5. DOMAIN LAYER (Notify.Domain)
+==================================================
+Entities:
+- User
+- Reminder
+- Notification
+- NotificationChannel
+- Confirmation
+
+Enums:
+- UserRole
+- NotificationStatus
+- ChannelType
+- ReminderFrequency
+
+Interfaces:
+- INotificationService
+- IReminderRepository
+- IUserRepository
+
+Reminder Entity Fields:
+- Id
+- Title
+- Reason
+- StartTime
+- EndTime
+- Frequency
+- IsConfirmed
+- UserId
+
+Notification Entity Fields:
+- Id
+- ReminderId
+- ChannelType
+- Status
+- SentAt
+- RetryCount
+
+==================================================
+6. APPLICATION LAYER (Notify.Application)
+==================================================
+DTOs:
+- ReminderDto
+- NotificationDto
+- UserDto
+
+Services:
+- ReminderService
+- NotificationManager
+- ConfirmationService
+
+Responsibilities:
+- Validate reminder input
+- Schedule notifications
+- Retry failed notifications
+- Stop notifications after confirmation
+
+==================================================
+7. INFRASTRUCTURE LAYER (Notify.Infrastructure)
+==================================================
+Database:
+- NotifyDbContext
+- EF Core Migrations
+
+Repositories:
+- ReminderRepository
+- UserRepository
+
+Notification Providers:
+- EmailService
+- SmsService
+- WhatsAppService
+- TelegramService
+- SlackService
+- PushNotificationService
+
+Each provider implements:
+INotificationService
+
+==================================================
+8. BACKGROUND WORKER (Notify.Worker)
+==================================================
+Jobs:
+- ReminderJob
+- RetryFailedNotificationsJob
+
+Responsibilities:
+- Check pending reminders
+- Send notifications via selected channels
+- Retry until confirmed
+
+Recommended tools:
+- Hangfire
+- Quartz.NET
+
+==================================================
+9. WEB LAYER (Notify.Web)
+==================================================
+Controllers:
+- AccountController
+- DashboardController
+- ReminderController
+- AdminController
+- SuperAdminController
+
+Views:
+- Dashboard
+- Reminder (Create, Edit, List)
+- Admin User Management
+
+Static Assets:
+- CSS
+- JavaScript
+- Images
+
+==================================================
+10. REMINDER FLOW
+==================================================
+1. User logs in
+2. Creates reminder with:
+   - Reason
+   - Date & Time
+   - Frequency
+   - Notification Channels
+3. Reminder saved to database
+4. Background job sends notifications
+5. Notifications repeat until user confirms
+
+==================================================
+11. DATABASE TABLES
+==================================================
+- Users
+- Roles
+- Reminders
+- Notifications
+- NotificationChannels
+- Confirmations
+- UserContacts
+- AuditLogs
+
+UserContacts Fields:
+- UserId
+- Email
+- PhoneNumber
+- WhatsAppNumber
+- TelegramId
+- SlackId
+- MessengerId
+
+==================================================
+12. SECURITY & BEST PRACTICES
+==================================================
+- Role-based authorization
+- Secure storage of API keys
+- Notification rate limiting
+- Audit logging
+- Soft delete for reminders
+
+==================================================
+13. DEPLOYMENT READY
+==================================================
+- Docker support
+- CI/CD pipeline ready
+- Azure / AWS compatible
+- Scalable background workers
+
+==================================================
+END OF INSTRUCTIONS
+==================================================

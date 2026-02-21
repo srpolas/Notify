@@ -1,0 +1,7 @@
+- Removed inline JavaScript from Notify.Web/Views/Home/Index.cshtml and extracted it to Notify.Web/wwwroot/js/index-page-scripts.js.
+- Modified Notify.Web/Views/Home/Index.cshtml to only contain the HTML body content.
+- Added a reference to Notify.Web/wwwroot/js/index-page-scripts.js in Notify.Web/Views/Shared/_Layout.cshtml.
+- Removed `@version` and `@link` from HTML comments in Notify.Web/Views/Shared/_Layout.cshtml that were causing Razor parsing errors.
+- Corrected the `@@import` statement within the `<style>` block in Notify.Web/Views/Shared/_Layout.cshtml to resolve parsing errors.
+- Cleaned and rebuilt the solution successfully.
+- Started the Notify.Web project in the background.
