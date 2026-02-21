@@ -1,0 +1,80 @@
+@model IEnumerable<Notify.Domain.Entities.User>
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+@section PageHeader {
+    <div class="page-header d-print-none">
+        <div class="container-xl">
+            <div class="row g-2 align-items-center">
+                <div class="col">
+                    <h2 class="page-title">
+                        System Users
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="page-body">
+    <div class="container-xl">
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table card-table table-vcenter text-nowrap">
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th class="w-1"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex py-1 align-items-center">
+                                        <span class="avatar me-2" style="background-image: url(@Url.Content("~/static/avatars/000m.jpg"))"></span>
+                                        <div class="flex-fill">
+                                            <div class="font-weight-medium">@user.FullName</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @user.Email
+                                </td>
+                                <td>
+                                    <span class="badge @(user.Role == Notify.Domain.Enums.UserRole.SuperAdmin ? "bg-red-lt" : user.Role == Notify.Domain.Enums.UserRole.Admin ? "bg-blue-lt" : "bg-green-lt")">
+                                        @user.Role
+                                    </span>
+                                </td>
+                                <td>
+                                    @user.CreatedAt.ToString("MMM dd, yyyy")
+                                </td>
+                                <td>
+                                    @if (user.IsActive)
+                                    {
+                                        <span class="badge bg-success me-1"></span> @:Active
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger me-1"></span> @:Inactive
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-list flex-nowrap">
+                                        <a href="#" class="btn btn-white btn-sm">Edit</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

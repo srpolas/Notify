@@ -3,39 +3,98 @@
     ViewData["Title"] = "Notify List";
 }
 
-<div class="page-body">
-    <div class="container-xl">
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">My Reminders</h3>
-            </div>
-            <div class="card-body border-bottom py-3">
-                <div class="d-flex">
-                    <div class="text-secondary">
-                        Show
-                        <div class="mx-2 d-inline-block">
-                            <input type="text" class="form-control form-control-sm" value="8" size="3" aria-label="Invoices count">
-                        </div>
-                        entries
+@section PageHeader {
+    <div class="page-header d-print-none">
+        <div class="container-xl">
+            <div class="row g-2 align-items-center">
+                <div class="col">
+                    <h2 class="page-title">
+                        My Notifications
+                    </h2>
+                </div>
+                <div class="col-auto ms-auto d-print-none">
+                    <div class="btn-list">
+                        <a asp-action="Create" class="btn btn-primary d-none d-sm-inline-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14" /><path d="M12 12l-7 0" /><path d="M12 12l7 0" /></svg>
+                            Add New
+                        </a>
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+}
+
+<div class="page-body">
+    <div class="container-xl">
+        <div class="card">
             <div class="table-responsive">
-                <table class="table card-table table-vcenter text-nowrap datatable">
+                <table class="table card-table table-vcenter text-nowrap">
                     <thead>
                         <tr>
                             <th>Title</th>
                             <th>Reason</th>
-                            <th>Date</th>
+                            <th>Next Run</th>
                             <th>Frequency</th>
                             <th>Status</th>
-                            <th></th>
+                            <th>Channels</th>
+                            <th class="w-1"></th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td colspan="6" class="text-center">No reminders found.</td>
-                        </tr>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-4 text-secondary">
+                                    No reminders found. Start by creating one!
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="fw-bold">@item.Title</span>
+                                    </td>
+                                    <td class="text-secondary">
+                                        @item.Reason
+                                    </td>
+                                    <td>
+                                        @item.StartTime.ToString("MMM dd, yyyy HH:mm")
+                                    </td>
+                                    <td>
+                                        @item.Frequency
+                                    </td>
+                                    <td>
+                                        @if (item.IsConfirmed)
+                                        {
+                                            <span class="badge bg-success me-1"></span> @:Confirmed
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning me-1"></span> @:Pending
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="avatar-list avatar-list-stacked">
+                                            @foreach (var channel in item.SelectedChannels)
+                                            {
+                                                <span class="avatar avatar-xs rounded" title="@channel.Type">
+                                                    @channel.Type.ToString()[0]
+                                                </span>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="btn-list flex-nowrap">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-white btn-sm">Edit</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
                     </tbody>
                 </table>
             </div>

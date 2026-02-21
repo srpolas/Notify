@@ -17,4 +17,16 @@ public class ProfileViewModel
 
     [Display(Name = "Address")]
     public string? Address { get; set; }
+
+    [Display(Name = "WhatsApp Number")]
+    public string? WhatsAppNumber { get; set; }
+
+    [Display(Name = "Telegram ID")]
+    public string? TelegramId { get; set; }
+
+    [Display(Name = "Slack ID")]
+    public string? SlackId { get; set; }
+
+    [Display(Name = "Messenger ID")]
+    public string? MessengerId { get; set; }
 }

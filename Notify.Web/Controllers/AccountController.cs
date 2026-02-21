@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Notify.Domain.Entities;
+using Notify.Infrastructure.Persistence;
 using Notify.Web.Models.Account;
 
 namespace Notify.Web.Controllers;
@@ -9,11 +11,16 @@ public class AccountController : Controller
 {
     private readonly UserManager<User> _userManager;
     private readonly SignInManager<User> _signInManager;
+    private readonly NotifyDbContext _context;
 
-    public AccountController(UserManager<User> userManager, SignInManager<User> signInManager)
+    public AccountController(
+        UserManager<User> userManager, 
+        SignInManager<User> signInManager,
+        NotifyDbContext context)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _context = context;
     }
 
     [HttpGet]
@@ -78,17 +85,25 @@ public class AccountController : Controller
     [HttpGet]
     public async Task<IActionResult> Profile()
     {
-        var user = await _userManager.GetUserAsync(User);
+        var userId = _userManager.GetUserId(User);
+        var user = await _context.Users
+            .Include(u => u.ContactInfo)
+            .FirstOrDefaultAsync(u => u.Id == userId);
+
         if (user == null)
         {
-            return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
+            return NotFound($"Unable to load user with ID '{userId}'.");
         }
 
         var model = new ProfileViewModel
         {
             FullName = user.FullName,
             Email = user.Email!,
-            PhoneNumber = user.PhoneNumber
+            PhoneNumber = user.PhoneNumber,
+            WhatsAppNumber = user.ContactInfo?.WhatsAppNumber,
+            TelegramId = user.ContactInfo?.TelegramId,
+            SlackId = user.ContactInfo?.SlackId,
+            MessengerId = user.ContactInfo?.MessengerId
         };
 
         return View(model);
@@ -103,14 +118,29 @@ public class AccountController : Controller
             return View(model);
         }
 
-        var user = await _userManager.GetUserAsync(User);
+        var userId = _userManager.GetUserId(User);
+        var user = await _context.Users
+            .Include(u => u.ContactInfo)
+            .FirstOrDefaultAsync(u => u.Id == userId);
+
         if (user == null)
         {
-            return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
+            return NotFound($"Unable to load user with ID '{userId}'.");
         }
 
         user.FullName = model.FullName;
         user.PhoneNumber = model.PhoneNumber;
+
+        if (user.ContactInfo == null)
+        {
+            user.ContactInfo = new UserContact { UserId = user.Id };
+            _context.UserContacts.Add(user.ContactInfo);
+        }
+
+        user.ContactInfo.WhatsAppNumber = model.WhatsAppNumber;
+        user.ContactInfo.TelegramId = model.TelegramId;
+        user.ContactInfo.SlackId = model.SlackId;
+        user.ContactInfo.MessengerId = model.MessengerId;
 
         var result = await _userManager.UpdateAsync(user);
         if (!result.Succeeded)
@@ -122,8 +152,10 @@ public class AccountController : Controller
             return View(model);
         }
 
+        await _context.SaveChangesAsync();
         await _signInManager.RefreshSignInAsync(user);
-        TempData["StatusMessage"] = "Your profile has been updated";
+        
+        TempData["StatusMessage"] = "Your profile and contact info have been updated";
         return RedirectToAction(nameof(Profile));
     }
 

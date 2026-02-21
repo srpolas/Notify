@@ -30,6 +30,16 @@ public class DashboardController : Controller
         ViewBag.TotalReminders = reminders.Count;
         ViewBag.PendingReminders = reminders.Count(r => !r.IsConfirmed);
         ViewBag.ConfirmedReminders = reminders.Count(r => r.IsConfirmed);
+
+        // Global Stats for Admins
+        if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+        {
+            ViewBag.GlobalTotalReminders = await _context.Reminders.CountAsync();
+            ViewBag.GlobalTotalUsers = await _context.Users.CountAsync();
+            ViewBag.GlobalPendingNotifications = await _context.Notifications
+                .Where(n => n.Status == Notify.Domain.Enums.NotificationStatus.Pending)
+                .CountAsync();
+        }
         
         return View();
     }
