@@ -2,6 +2,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Notify.Infrastructure.Persistence;
 using Notify.Domain.Entities;
+using Hangfire;
+using Hangfire.SqlServer;
+using Notify.Infrastructure.Services;
+using Notify.Infrastructure.Services.NotificationSenders;
+using Notify.Infrastructure.Jobs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,8 +28,34 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
 .AddEntityFrameworkStores<NotifyDbContext>()
 .AddDefaultTokenProviders();
 
+// Add Hangfire services.
+builder.Services.AddHangfire(configuration => configuration
+    .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
+    .UseSimpleAssemblyNameTypeSerializer()
+    .UseRecommendedSerializerSettings()
+    .UseSqlServerStorage(connectionString, new SqlServerStorageOptions
+    {
+        CommandBatchMaxTimeout = TimeSpan.FromMinutes(5),
+        SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
+        QueuePollInterval = TimeSpan.Zero,
+        UseRecommendedIsolationLevel = true,
+        DisableGlobalLocks = true
+    }));
+
+// Add the processing server as IHostedService
+builder.Services.AddHangfireServer();
+
+// Add notification services.
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<INotificationSender, SmtpEmailSender>();
+builder.Services.AddScoped<INotificationSender, TwilioSmsSender>();
+builder.Services.AddScoped<INotificationSender, TelegramBotSender>();
+builder.Services.AddScoped<NotificationDispatcher>();
+builder.Services.AddScoped<ReminderCheckJob>();
+
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
+
 
 
 var app = builder.Build();
@@ -44,6 +75,16 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
+// Register recurring jobs
+using (var scope = app.Services.CreateScope())
+{
+    var recurringJobManager = scope.ServiceProvider.GetRequiredService<IRecurringJobManager>();
+    recurringJobManager.AddOrUpdate<ReminderCheckJob>(
+        "reminder-check",
+        job => job.ExecuteAsync(),
+        Cron.Minutely);
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -58,6 +99,8 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
+
+app.UseHangfireDashboard();
 
 app.MapControllerRoute(
     name: "default",

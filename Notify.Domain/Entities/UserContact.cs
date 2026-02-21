@@ -12,4 +12,8 @@ public class UserContact
     public string? TelegramId { get; set; }
     public string? SlackId { get; set; }
     public string? MessengerId { get; set; }
+
+    public bool QuietHoursEnabled { get; set; }
+    public TimeSpan QuietHoursStart { get; set; } = new TimeSpan(22, 0, 0); // Default 10 PM
+    public TimeSpan QuietHoursEnd { get; set; } = new TimeSpan(7, 0, 0);   // Default 7 AM
 }

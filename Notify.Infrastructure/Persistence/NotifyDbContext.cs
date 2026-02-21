@@ -15,6 +15,7 @@ public class NotifyDbContext : IdentityDbContext<User>
     public DbSet<Notification> Notifications { get; set; } = null!;
     public DbSet<NotificationChannel> NotificationChannels { get; set; } = null!;
     public DbSet<UserContact> UserContacts { get; set; } = null!;
+    public DbSet<SystemSetting> SystemSettings { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

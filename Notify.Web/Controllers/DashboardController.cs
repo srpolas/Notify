@@ -41,6 +41,6 @@ public class DashboardController : Controller
                 .CountAsync();
         }
         
-        return View();
+        return View(reminders);
     }
 }

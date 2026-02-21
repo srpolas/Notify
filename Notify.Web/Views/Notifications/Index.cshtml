@@ -1,0 +1,114 @@
+@model IEnumerable<Notify.Domain.Entities.Notification>
+@{
+    ViewData["Title"] = "Notification History";
+}
+
+@section PageHeader {
+    <div class="page-header d-print-none">
+        <div class="container-xl">
+            <div class="row g-2 align-items-center">
+                <div class="col">
+                    <h2 class="page-title">
+                        Notification Activity Log
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="page-body">
+    <div class="container-xl">
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table table-vcenter card-table">
+                    <thead>
+                        <tr>
+                            <th>Reminder</th>
+                            <th>Channel</th>
+                            <th>Status</th>
+                            <th>Sent At</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-4">No notification activity found.</td>
+                            </tr>
+                        }
+                        @foreach (var notification in Model)
+                        {
+                            <tr>
+                                <td class="font-weight-medium">@notification.Reminder.Title</td>
+                                <td>
+                                    @switch (notification.ChannelType)
+                                    {
+                                        case Notify.Domain.Enums.ChannelType.Email:
+                                            <span class="badge bg-blue-lt">Email</span>
+                                            break;
+                                        case Notify.Domain.Enums.ChannelType.Sms:
+                                            <span class="badge bg-green-lt">SMS</span>
+                                            break;
+                                        case Notify.Domain.Enums.ChannelType.WhatsApp:
+                                            <span class="badge bg-teal-lt">WhatsApp</span>
+                                            break;
+                                        case Notify.Domain.Enums.ChannelType.Telegram:
+                                            <span class="badge bg-info-lt">Telegram</span>
+                                            break;
+                                        case Notify.Domain.Enums.ChannelType.Slack:
+                                            <span class="badge bg-secondary-lt">Slack</span>
+                                            break;
+                                        case Notify.Domain.Enums.ChannelType.Messenger:
+                                            <span class="badge bg-primary-lt">Messenger</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>
+                                    @switch (notification.Status)
+                                    {
+                                        case Notify.Domain.Enums.NotificationStatus.Sent:
+                                            <span class="badge bg-success">Sent</span>
+                                            break;
+                                        case Notify.Domain.Enums.NotificationStatus.Failed:
+                                            <span class="badge bg-danger">Failed</span>
+                                            break;
+                                        case Notify.Domain.Enums.NotificationStatus.Pending:
+                                            <span class="badge bg-warning">Pending</span>
+                                            break;
+                                    }
+                                </td>
+                                <td class="text-secondary">
+                                    @(notification.SentAt?.ToLocalTime().ToString("g") ?? notification.CreatedAt.ToLocalTime().ToString("g"))
+                                </td>
+                                <td class="text-secondary small">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div>
+                                            @if (!string.IsNullOrEmpty(notification.ErrorMessage))
+                                            {
+                                                <span class="text-danger" title="@notification.ErrorMessage">
+                                                    @notification.ErrorMessage
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span>Success</span>
+                                            }
+                                        </div>
+                                        @if (notification.Status == Notify.Domain.Enums.NotificationStatus.Failed)
+                                        {
+                                            <form asp-action="Retry" asp-route-id="@notification.Id" method="post" class="ms-2">
+                                                <button type="submit" class="btn btn-sm btn-ghost-primary">Retry</button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

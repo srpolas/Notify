@@ -7,5 +7,6 @@ public enum ChannelType
     WhatsApp = 3,
     Telegram = 4,
     Slack = 5,
-    Push = 6
+    Push = 6,
+    Messenger = 7
 }

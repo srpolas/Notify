@@ -1,0 +1,14 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Notify.Domain -> J:\Projects\NotifyBD\Notify.Domain\bin\Debug\net8.0\Notify.Domain.dll
+  Notify.Application -> J:\Projects\NotifyBD\Notify.Application\bin\Debug\net8.0\Notify.Application.dll
+  Notify.Infrastructure -> J:\Projects\NotifyBD\Notify.Infrastructure\bin\Debug\net8.0\Notify.Infrastructure.dll
+J:\Projects\NotifyBD\Notify.Web\Views\Notifications\Index.cshtml(63,78): error CS0117: 'ChannelType' does not contain a definition for 'Messenger' [J:\Projects\NotifyBD\Notify.Web\Notify.Web.csproj]
+
+Build FAILED.
+
+J:\Projects\NotifyBD\Notify.Web\Views\Notifications\Index.cshtml(63,78): error CS0117: 'ChannelType' does not contain a definition for 'Messenger' [J:\Projects\NotifyBD\Notify.Web\Notify.Web.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:02.13

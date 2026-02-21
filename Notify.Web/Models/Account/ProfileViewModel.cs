@@ -29,4 +29,13 @@ public class ProfileViewModel
 
     [Display(Name = "Messenger ID")]
     public string? MessengerId { get; set; }
+
+    [Display(Name = "Enable Quiet Hours")]
+    public bool QuietHoursEnabled { get; set; }
+
+    [Display(Name = "Quiet Hours Start")]
+    public TimeSpan QuietHoursStart { get; set; }
+
+    [Display(Name = "Quiet Hours End")]
+    public TimeSpan QuietHoursEnd { get; set; }
 }

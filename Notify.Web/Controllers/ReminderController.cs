@@ -156,4 +156,21 @@ public class ReminderController : Controller
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Confirm(int id)
+    {
+        var reminder = await _context.Reminders.FindAsync(id);
+        if (reminder == null || reminder.UserId != _userManager.GetUserId(User))
+        {
+            return NotFound();
+        }
+
+        reminder.IsConfirmed = true;
+        await _context.SaveChangesAsync();
+        TempData["StatusMessage"] = "Reminder confirmed! Notifications stopped.";
+
+        return RedirectToAction("Index", "Dashboard");
+    }
 }

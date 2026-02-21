@@ -103,7 +103,10 @@ public class AccountController : Controller
             WhatsAppNumber = user.ContactInfo?.WhatsAppNumber,
             TelegramId = user.ContactInfo?.TelegramId,
             SlackId = user.ContactInfo?.SlackId,
-            MessengerId = user.ContactInfo?.MessengerId
+            MessengerId = user.ContactInfo?.MessengerId,
+            QuietHoursEnabled = user.ContactInfo?.QuietHoursEnabled ?? false,
+            QuietHoursStart = user.ContactInfo?.QuietHoursStart ?? new TimeSpan(22, 0, 0),
+            QuietHoursEnd = user.ContactInfo?.QuietHoursEnd ?? new TimeSpan(7, 0, 0)
         };
 
         return View(model);
@@ -141,6 +144,9 @@ public class AccountController : Controller
         user.ContactInfo.TelegramId = model.TelegramId;
         user.ContactInfo.SlackId = model.SlackId;
         user.ContactInfo.MessengerId = model.MessengerId;
+        user.ContactInfo.QuietHoursEnabled = model.QuietHoursEnabled;
+        user.ContactInfo.QuietHoursStart = model.QuietHoursStart;
+        user.ContactInfo.QuietHoursEnd = model.QuietHoursEnd;
 
         var result = await _userManager.UpdateAsync(user);
         if (!result.Succeeded)
